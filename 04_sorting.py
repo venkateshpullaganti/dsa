@@ -13,6 +13,9 @@ def get_min(arr):
 
 # Time complexity : O(~n^2)
 def selection_sort(arr):
+    """
+    Select the smallest element everytime and place it at the start.
+    """
     for i in range(len(arr)-1): # n 
         min, index = get_min(arr[i:]) # ~n
         arr[i], arr[index+i] = min, arr[i]
@@ -21,6 +24,10 @@ def selection_sort(arr):
 
 # Time complexity : O(~n^2)
 def bubble_sort(arr):
+    """
+    Take two elements and compares and swaps. 
+    Placing the largest elements at the end
+    """
     for i in range(len(arr)-1):
         left = 0
         right = 1
@@ -55,6 +62,10 @@ def bubble_sort_optimized(arr):
 # worst and avg case : O(~n^2)
 # best case : O(n) no swap if already sorted.
 def insertion_sort(arr):
+    """
+    Take part of the array till i and sort that part by swapping elements.
+    swaps from i to 0th index. 
+    """
     for i in range(len(arr)):
         j = i
         while j > 0 and arr[j-1] > arr[j]:
@@ -66,6 +77,13 @@ def insertion_sort(arr):
 
 
 def merge(arr, low, mid, high):
+    """
+    merge two arrays from low -> mid and mid+1 -> high into a 
+    single sorted array (temp). 
+
+    Replace the temp array in the main array from low -> high.
+    Note: Append the extra elements to the temp after comparison and replace.
+    """
     temp = []
     left = low
     right = mid+1
@@ -77,15 +95,18 @@ def merge(arr, low, mid, high):
         else:
             temp.append(arr[right])
             right = right+1
-    
+
+    # append the remaining elements on the left sub array
     while left <= mid:
         temp.append(arr[left])
         left = left+1
-    
+
+    # append the remaining elements on the right sub array
     while right <= high:
         temp.append(arr[right])
         right = right + 1
-    
+
+    # replace in the main array with index.
     i = low
     while i <= high:
         arr[i] = temp[i - low]
