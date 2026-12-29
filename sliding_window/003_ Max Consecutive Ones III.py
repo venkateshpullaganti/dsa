@@ -1,3 +1,11 @@
+"""
+Given a binary array nums and an integer k, flip at most k 0's.
+
+Return the maximum number of consecutive 1's after performing the flipping operation.
+
+
+"""
+
 class BruteSolution:
     def longestOnes(self, nums, k):
         """
